@@ -3,201 +3,257 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+
 <title>Share Series</title>
+
 <link rel="shortcut icon" href="icons/Series.png" type="image/x-icon">
 <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
+<!-- === HEADER === -->
 <header class="topbar">
+
   <div class="menu-toggle" id="menuToggle">
-    <span></span><span></span><span></span>
+    <span></span>
+    <span></span>
+    <span></span>
   </div>
+
   <div class="logo">
-  <img src="icons/Series.png" alt="ShareSeries">
-</div>
+    <img src="icons/Series.png" alt="ShareSeries">
+  </div>
+
   <input id="search" placeholder="Buscar series..." />
+
 </header>
+
 
 <!-- === MENÚ LATERAL === -->
 <nav class="side-menu" id="sideMenu">
+
   <ul>
+
     <li><a href="index.html">Inicio</a></li>
-    <li><a href="series.html">Series</a></li>
-    <li><a href="sagas.html">Sagas</a></li>
-    <li><a href="anime.html">Animes</a></li>
-    <li class="dropdown">
-  <span class="drop-btn">Géneros ▾</span>
-  <ul class="dropdown-menu">
-    <li><a href="accion.html">Acción</a></li>
-    <li><a href="animacion.html">Animación</a></li>
-    <li><a href="comedia.html">Comedia</a></li>
-    <li><a href="terror.html">Terror</a></li>
-  </ul>
-    </li>
 
     <li class="dropdown">
-  <span class="drop-btn">Más ▾</span>
-  <ul class="dropdown-menu">
-    <li><a href="proximamente.html">Próximamente</a></li>
-    <li><a href="mas-recientes.html">Más Recientes</a></li>
-    <li><a href="mas-viejitas.html">Más Viejitas</a></li>
-  </ul>
+
+      <span class="drop-btn">Géneros ▾</span>
+
+      <ul class="dropdown-menu">
+        <li><a href="accion.html">Acción</a></li>
+        <li><a href="animacion.html">Animación</a></li>
+        <li><a href="anime.html">Animes</a></li>
+        <li><a href="comedia.html">Comedia</a></li>
+        <li><a href="terror.html">Terror</a></li>
+        <li><a href="jokefilms.html">Joke</a></li>
+      </ul>
+
     </li>
+
+
+    <li class="dropdown">
+
+      <span class="drop-btn">Más ▾</span>
+
+      <ul class="dropdown-menu">
+        <li><a href="series.html">Series</a></li>
+        <li><a href="sagas.html">Sagas</a></li>
+        <li><a href="proximamente.html">Próximamente</a></li>
+        <li><a href="mas-recientes.html">Más Recientes</a></li>
+        <li><a href="mas-viejitas.html">Más Viejitas</a></li>
+        <li><a href="productoras.html">Productoras</a></li>
+      </ul>
+
+    </li>
+
   </ul>
+
 </nav>
 
+
+<!-- === GALERÍA === -->
 <main>
+
   <section class="gallery" id="seriesGallery"></section>
+
 </main>
 
 
+<!-- === DATOS DE SERIES === -->
+<script src="serie.js"></script>
+<script scr="repro-serie.js"></script>
+
+<!-- === FUNCIONES PRINCIPALES === -->
 <script>
-/* === SERIES === */
-const SERIES = [
-  {
-    id: "whatif1",
-    title: "What If...? Temporada 1",
-    image: "series/What-If-TP1.webp",
-  },
-
-  {
-    id: "whatif2",
-    title: "What If...? Temporada 2",
-    image: "series/What-If-TP2.webp",
-    
-  },
-
-  {
-    id: "scissor-seven-TP3",
-    title: "Scissor Seven — Temporada 3",
-    image: "series/scissor-seven-TP3.jpg",
-    genres: ["Anime"],
-  },
-  {
-    id: "miraculous-TP6",
-    title: "Miraculous Temporada 6",
-    image: "series/miraculous-TP6.jpg"
-  },
-  {
-    id: "welcome-to-derry",
-    title: "Bienvenido a Derry",
-    image: "series/welcome-to-derry.jpg"
-  }
-];
-
-/* Guardar */
-localStorage.setItem('seriesData', JSON.stringify(SERIES));
-
 
 /* === TARJETAS === */
+
 const gallery = document.getElementById('seriesGallery');
 
 function createSeriesCard(serie){
+
   const a = document.createElement('a');
+
   a.className = 'card-link';
   a.href = `serie.html?id=${serie.id}`;
 
   const card = document.createElement('div');
+
   card.className = 'card';
   card.style.backgroundImage = `url(${serie.image})`;
 
   const info = document.createElement('div');
+
   info.className = 'card-info';
   info.innerHTML = `<h3>${serie.title}</h3>`;
 
   card.appendChild(info);
   a.appendChild(card);
+
   return a;
+
 }
 
-SERIES.forEach(s => gallery.appendChild(createSeriesCard(s)));
+
+/* === MOSTRAR SERIES === */
+
+SERIES.forEach(s => {
+  gallery.appendChild(createSeriesCard(s));
+});
 
 
 /* === BUSCADOR === */
-document.getElementById('search').addEventListener('input', e=>{
+
+document.getElementById('search').addEventListener('input', e => {
+
   const q = e.target.value.toLowerCase();
+
   gallery.innerHTML = '';
-  SERIES.filter(s=>s.title.toLowerCase().includes(q))
-        .forEach(s=>gallery.appendChild(createSeriesCard(s)));
+
+  SERIES
+    .filter(s => s.title.toLowerCase().includes(q))
+    .forEach(s => gallery.appendChild(createSeriesCard(s)));
+
 });
 
 
 /* === MENÚ HAMBURGUESA === */
+
 const menuToggle = document.getElementById('menuToggle');
 const sideMenu = document.getElementById('sideMenu');
 
 menuToggle.addEventListener('click', () => {
+
   menuToggle.classList.toggle('active');
   sideMenu.classList.toggle('active');
+
 });
 
-// cerrar al hacer click en links
+
+/* === CERRAR MENÚ AL HACER CLICK EN LINKS === */
+
 document.querySelectorAll('#sideMenu a').forEach(link => {
+
   link.addEventListener('click', () => {
+
     sideMenu.classList.remove('active');
     menuToggle.classList.remove('active');
+
   });
+
 });
 
-// cerrar al hacer clic FUERA
+
+/* === CERRAR MENÚ AL HACER CLICK FUERA === */
+
 document.addEventListener('click', e => {
+
   const insideMenu = sideMenu.contains(e.target);
   const onToggle = menuToggle.contains(e.target);
 
   if (sideMenu.classList.contains('active') && !insideMenu && !onToggle){
+
     sideMenu.classList.remove('active');
     menuToggle.classList.remove('active');
+
   }
+
 });
-</script>
-<style>
-  
-footer {
-  text-align:center;
-  padding:25px;
-  background: rgba(20, 20, 20, 0.55);
-  color:#ccc;
-  margin-top:60px;
-  border-top:1px solid #0099ff;
-  box-shadow:0 -4px 20px #0099ff;
-  backdrop-filter: blur(12px);
-}
 
-footer a {
-  color:#0099ff;
-  text-decoration:none;
-  font-weight:600;
-  transition:0.3s;
-}
 
-footer a:hover {
-  color:#fff;
-  text-shadow:0 0 10px #0099ff;
-}
-</style>
-<!-- === Menú Desplegable(Funcion de desplegamiento) === -->
-<script>
+/* === MENÚ DESPLEGABLE === */
+
 document.querySelectorAll(".dropdown").forEach(drop => {
+
   const btn = drop.querySelector(".drop-btn");
   const menu = drop.querySelector(".dropdown-menu");
 
   btn.addEventListener("click", () => {
+
     menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+
   });
+
 });
+
 </script>
 
+
+<!-- === ESTILOS DEL FOOTER === -->
+
+<style>
+
+footer {
+
+  text-align: center;
+  padding: 25px;
+  background: rgba(20, 20, 20, 0.55);
+  color: #ccc;
+  margin-top: 60px;
+  border-top: 1px solid #0099ff;
+  box-shadow: 0 -4px 20px #0099ff;
+  backdrop-filter: blur(12px);
+
+}
+
+footer a {
+
+  color: #0099ff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+
+}
+
+footer a:hover {
+
+  color: #fff;
+  text-shadow: 0 0 10px #0099ff;
+
+}
+
+</style>
+
+
 <!-- === FOOTER === -->
+
 <footer>
+
 © 2025 Share Films — Todos los derechos reservados.<br>
+
 <a href="https://whatsapp.com/channel/0029VbBtBvR2UPBOALdRU71t" target="_blank">WhatsApp Channel🪀</a> ·
+
 <a href="https://chat.whatsapp.com/HesN0nsEOeN0PbAJFevL37?mode=wwt" target="_blank">WhatsApp Group🪀</a> ·
+
 <a href="https://apeiros173.github.io/ZonaDeportiva.com/">Zona Deportiva</a> ·
-<a href="https://apeiros173.github.io/ShareFilms-Peliculas-Gratis/">Share Films 1 - Prototipo</a> ·
-<a href="https://sharefilmsoficial-arch.github.io/PrimeFilms/" target="_blank">Share Films 2 - PrimeFilms </a> · 
-<a href="https://sharefilmsoficial-arch.github.io/ShareFilms3.PeliculasGratis/" target="_blank">Share Films 3.0</a>· 
-<a href="https://sharefilmsoficial-arch.github.io/Vortex_by_ShareFilms/" target="_blank">Share Films 3.1 | Vortex</a>
+
+<a href="https://apeiros173.github.io/ShareFilms/">Share Films 1 - Prototipo</a> ·
+
+<a href="https://sharefilmsoficial-arch.github.io/SabineTube/" target="_blank">SabineTube</a>
+
 </footer>
+
 </body>
 </html>
