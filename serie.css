@@ -1,0 +1,23 @@
+/* LOGO DE LA SERIE */
+
+.serie-logo {
+    display: block;
+    max-width: 380px;
+    max-height: 180px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    object-position: left center;
+    margin-bottom: 10px;
+}
+
+/* TIPO DE ESTRENO */
+
+.serie-estreno {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    color: #00C0FF;
+    margin-top: -5px;
+    margin-bottom: 15px;
+}
